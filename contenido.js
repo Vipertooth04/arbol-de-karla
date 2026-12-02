@@ -14,7 +14,7 @@
 // =====================================================================
 
 const CALENDARIO = {
-  nombre: "Karla",
+  nombre: "Karlita",
   anio: 2026,
   subtitulo: "Cada día de diciembre se enciende una esfera nueva. Ábrela y descubre lo que guarda.",
   firma: "Un árbol entero, decorado solo para ti 💙",
@@ -24,7 +24,7 @@ const CALENDARIO = {
     1: {
       titulo: "Bienvenida a tu árbol",
       emoji: "🎄",
-      mensaje: `¡Hola, Karla!
+      mensaje: `¡Hola, Karlita!
 
 Ya que te encanta la Navidad, pensé que merecías una cuenta regresiva de verdad. Este árbol es tuyo: cada día de diciembre se enciende una esfera nueva y dentro hay algo para ti. A veces un detalle, a veces un plan, a veces solo unas palabras.
 
@@ -38,7 +38,7 @@ Reglas: una esfera por día y sin hacer trampa. Y sí, lo hice yo. Y no, esta ve
       regalo: "Este trae regalo",
       mensaje: `Hoy es el día de Tributario y Penal, así que esta esfera tiene dos versiones.
 
-Si la abres antes del examen: respira. Sabes más de lo que crees, eres increible, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila, igual te voy a alentar durante todo el examen.
+Si la abres antes del examen: respira. Sabes más de lo que crees, eres increíble, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila, igual te voy a alentar durante todo el examen.
 
 Si la abres después: ya pasó. Salga como salga, este examen no define lo que vales ni todo lo que te has esforzado. Hoy ya no se piensa más en eso, estoy orgulloso de todo el esfuerzo que pusiste.
 
