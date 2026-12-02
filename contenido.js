@@ -38,11 +38,11 @@ Reglas: una esfera por día y sin hacer trampa. Y sí, lo hice yo. Y no, esta ve
       regalo: "Este trae regalo",
       mensaje: `Hoy es el día de Tributario y Penal, así que esta esfera tiene dos versiones.
 
-Si la abres antes del examen: respira. Sabes más de lo que crees, eres increible, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila.
+Si la abres antes del examen: respira. Sabes más de lo que crees, eres increible, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila, igual te voy a alentar durante todo el examen.
 
 Si la abres después: ya pasó. Salga como salga, este examen no define lo que vales ni todo lo que te has esforzado. Hoy ya no se piensa más en eso, estoy orgulloso de todo el esfuerzo que pusiste.
 
-Para cerrar el día, unas papitas. Las papitas no entienden de leyes.`,
+Para cerrar el día, unas papitas. Las papitas nunca son mal plan.`,
     },
     3: {
       titulo: "Hoy toca Laboral",
@@ -52,7 +52,7 @@ Para cerrar el día, unas papitas. Las papitas no entienden de leyes.`,
 
 Te has preparado para esto. Has puesto horas, esfuerzo y paciencia, y eso se nota. Confía en todo lo que ya sabes.
 
-Mucha suerte hoy. Vas a hacerlo muy bien 💙`,
+Mucha suerte hoy. Vas a hacerlo muy muy bien 💙`,
     },
     4: {
       titulo: "Te acuerdas cuando hablamos de Haikyuu?",
@@ -61,7 +61,7 @@ Mucha suerte hoy. Vas a hacerlo muy bien 💙`,
 
 Has notado que cuando juegas si pareces personaje de anime? jajajajaja, aunque todo parezca super alto igual llegas, literalmente sales a volar en cada salto.
 
-Y cuando termine todo, atoca partido para relajar. Ya sé, ya sé, no te gusta que vaya a tus partidos… pero nunca me has dicho que no 👀`,
+Y cuando termine todo, toca partido para relajar. Ya sé, ya sé, no te gusta que vayan a tus partidos… pero nunca me has dicho que no 👀`,
       vale: "Vale por ir a alentarte en tu próximo partido (esta vez con permiso oficial)",
     },
     5: {
