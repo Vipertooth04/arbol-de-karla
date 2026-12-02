@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El árbol de Karla</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <main>
+    <header class="cabecera">
+      <p class="etiqueta" id="etiqueta">❄ Adviento ❄</p>
+      <h1>El árbol de <em id="nombre">Karla</em></h1>
+      <p class="subtitulo" id="subtitulo"></p>
+      <div class="chips">
+        <span class="chip" id="cuenta"></span>
+        <span class="chip" id="progreso"></span>
+      </div>
+    </header>
+
+    <section class="arbol" aria-label="Calendario de adviento">
+      <div class="estrella-zona" id="estrella"></div>
+      <div class="ramas" id="ramas">
+        <svg class="silueta" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-rama" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d4f7a" />
+              <stop offset="1" stop-color="#0c2a4a" />
+            </linearGradient>
+          </defs>
+          <polygon points="50,0 74,36 26,36" fill="url(#g-rama)" />
+          <polygon points="50,16 86,66 14,66" fill="url(#g-rama)" />
+          <polygon points="50,42 100,100 0,100" fill="url(#g-rama)" />
+          <path d="M26,36 Q38,40 50,36 T74,36 M14,66 Q32,71 50,66 T86,66 M0,100 Q25,105 50,100 T100,100"
+                fill="none" stroke="rgba(235,245,255,.55)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="lucecitas" id="lucecitas"></div>
+      </div>
+      <div class="tronco"></div>
+      <div class="regalos" id="regalos"></div>
+      <div class="suelo"></div>
+    </section>
+
+    <p class="pista" id="pista">Busca la esfera de hoy en el árbol y tócala.</p>
+
+    <footer>
+      <p class="copos">❄ ❅ ❄</p>
+      <p id="firma"></p>
+    </footer>
+  </main>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-fondo" data-cerrar></div>
+    <article class="postal" role="dialog" aria-modal="true" aria-labelledby="postal-titulo">
+      <header class="postal-cabeza">
+        <span class="postal-dia" id="postal-dia"></span>
+        <span class="postal-fecha" id="postal-fecha"></span>
+        <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+      </header>
+      <div class="postal-cuerpo">
+        <div class="globo" id="postal-globo"></div>
+        <p class="postal-regalo" id="postal-regalo"></p>
+        <h2 id="postal-titulo"></h2>
+        <div class="postal-mensaje" id="postal-mensaje"></div>
+        <div class="vale" id="postal-vale" hidden>
+          <span class="vale-etiqueta">Vale canjeable</span>
+          <p class="vale-texto" id="postal-vale-texto"></p>
+          <span class="vale-pie">Haz captura y canjéalo cuando quieras ✂</span>
+        </div>
+        <a class="enlace" id="postal-enlace" target="_blank" rel="noopener" hidden></a>
+        <nav class="postal-nav">
+          <button id="anterior">← Anterior</button>
+          <button id="siguiente">Siguiente →</button>
+        </nav>
+      </div>
+    </article>
+  </div>
+
+  <script src="contenido.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
