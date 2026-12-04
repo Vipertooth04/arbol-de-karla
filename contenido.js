@@ -26,11 +26,11 @@ const CALENDARIO = {
       emoji: "🎄",
       mensaje: `¡Hola, Karlita!
 
-Ya que te encanta la Navidad, pensé que merecías una cuenta regresiva de verdad. Este árbol es tuyo: cada día de diciembre se enciende una esfera nueva y dentro hay algo para ti. A veces un detalle, a veces un plan, a veces solo unas palabras.
+Ya que te encanta la Navidad, pensé que merecías una cuenta regresiva de verdad. Este árbol es tuyo. Cada día de diciembre se enciende una esfera nueva y dentro hay algo para ti. A veces un detalle, a veces un plan, a veces solo unas palabras.
 
 Sé que diciembre empieza con semana de finales, así que las primeras esferas van a ser tu equipo de apoyo. Tú concéntrate en los exámenes; de lo demás se encarga el árbol.
 
-Reglas: una esfera por día y sin hacer trampa. Y sí, lo hice yo. Y no, esta vez no estoy mintiendo 😌`,
+La única regla es abrir una esfera por día, sin hacer trampa. Y sí, lo hice yo. Y no, esta vez no estoy mintiendo 😌`,
     },
     2: {
       titulo: "Día de Tributario (y Penal)",
@@ -38,9 +38,9 @@ Reglas: una esfera por día y sin hacer trampa. Y sí, lo hice yo. Y no, esta ve
       regalo: "Este trae regalo",
       mensaje: `Hoy es el día de Tributario y Penal, así que esta esfera tiene dos versiones.
 
-Si la abres antes del examen: respira. Sabes más de lo que crees, eres increíble, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila, igual te voy a alentar durante todo el examen.
+Si la abres antes del examen, respira. Sabes más de lo que crees, eres increíble, brillante y ya estudiaste lo que había que estudiar. Lo vas a hacer excelente, tranquila, igual te voy a alentar durante todo el examen.
 
-Si la abres después: ya pasó. Salga como salga, este examen no define lo que vales ni todo lo que te has esforzado. Hoy ya no se piensa más en eso, estoy orgulloso de todo el esfuerzo que pusiste.
+Si la abres después, ya pasó. Salga como salga, este examen no define lo que vales ni todo lo que te has esforzado. Hoy ya no se piensa más en eso, estoy orgulloso de todo el esfuerzo que pusiste.
 
 Para cerrar el día, unas papitas. Las papitas nunca son mal plan.`,
     },
@@ -48,29 +48,32 @@ Para cerrar el día, unas papitas. Las papitas nunca son mal plan.`,
       titulo: "Hoy toca Laboral",
       emoji: "🍫",
       regalo: "Este trae regalo",
-      mensaje: `Sé que Laboral es el curso en el que más nota necesitas. Por eso hoy te toca combustible de primera: pastillas de chocolate de La Ibérica.
+      mensaje: `Sé que Laboral es el curso en el que más nota necesitas. Por eso hoy te toca combustible de primera, unas pastillas de chocolate de La Ibérica.
 
 Te has preparado para esto. Has puesto horas, esfuerzo y paciencia, y eso se nota. Confía en todo lo que ya sabes.
 
 Mucha suerte hoy. Vas a hacerlo muy muy bien 💙`,
-    },
+  },
     4: {
       titulo: "Te acuerdas cuando hablamos de Haikyuu?",
       emoji: "🏐",
-      mensaje: `Ya casi terminas la semana más pesada del semestre.
+      mensaje: `Hoy solo te quedan dos exámenes. Dos. Ya estás a nada de la meta.
 
-Has notado que cuando juegas si pareces personaje de anime? jajajajaja, aunque todo parezca super alto igual llegas, literalmente sales a volar en cada salto.
+Alguna vez te has dado cuenta de que en la cancha pareces sacada de Haikyuu? Por más alto que esté, igual llegas y literalmente sales a volar en cada salto. La verdad es que impresiona bastante verte jugar así (y distrae un poco, también). Hoy toca lo mismo, dos saltos más y eres libre.
 
-Y cuando termine todo, toca partido para relajar. Ya sé, ya sé, no te gusta que vayan a tus partidos… pero nunca me has dicho que no 👀`,
+Respira, concéntrate y a darle. Tú puedes con estos dos.
+
+Y cuando termine todo, toca partido para relajar y soltar el estrés. Ya fui a dos, así que avísame cuando sea el tercero… que nunca está de más una buena excusa para ir a verte 🏐`,
+      
       vale: "Vale por ir a alentarte en tu próximo partido (esta vez con permiso oficial)",
     },
     5: {
-      titulo: "Semana de finales: superada",
+      titulo: "Semana de finales superada",
       emoji: "🐶",
       regalo: "Para Akira",
       mensaje: `¡Terminaste la semana de finales! (o estás a nada de hacerlo).
 
-Y como seguro Akira te acompaño en todas esas horas de estudio, hoy el premio es para ella: unos snacks para perritos. Dale uno de mi parte y diles que es de su fan número uno (y si Lucas o Diane se acercan con cara de pena, también puede probar uno).
+Y como seguro Akira te acompaño en todas esas horas de estudio, hoy el premio es para ella. Le mandé unos snacks para perritos. Dale uno de mi parte y diles que es de su fan número uno (y si Lucas o Diane se acercan con cara de pena, también puede probar uno).
 
 A ti te toca descansar, dormir todo lo que no dormiste y no abrir un libro de derecho en un tiempo.
 
@@ -79,7 +82,7 @@ A ti te toca descansar, dormir todo lo que no dormiste y no abrir un libro de de
     6: {
       titulo: "Función para dos",
       emoji: "🎬",
-      mensaje: `Primer plan para vernos: cine.
+      mensaje: `El primer plan para vernos es ir al cine.
 
 Tú eliges la película, que yo todavía no termino de descubrir cuál es tu tipo de peli. Así que considera esto también una investigación 🕵️`,
       vale: "Vale por una película en el cine. Tú eliges la peli, yo pongo la comida",
@@ -90,16 +93,16 @@ Tú eliges la película, que yo todavía no termino de descubrir cuál es tu tip
       regalo: "Este trae regalo",
       mensaje: `Unas Oreo, para disfrutar durante la maratón.
 
-Recomendación de uso: un capítulo, una galleta. O un capítulo de Percy Jackson, dos galletas. Ya tu decides.`,
+Mi recomendación de uso es un capítulo, una galleta. O un capítulo de Percy Jackson, dos galletas. Ya tu decides.`,
     },
 
     // ---------------- Semana 2: planes para vernos ----------------
     8: {
       titulo: "Hija de…",
       emoji: "🔱",
-      mensaje: `Pregunta muy seria: si fueras semidiosa, ¿de quién serías hija?
+      mensaje: `Pregunta muy seria. Si fueras semidiosa, ¿de quién serías hija?
 
-Yo apuesto por Atenea: lista, estratégica y un poquito intimidante cuando te lo propones.
+Yo apuesto por Atenea, porque eres lista, estratégica y un poquito intimidante cuando te lo propones.
 
 Pero dime tu que opinas. Si no coincide con la mía, lo conversamos.`,
     },
@@ -108,7 +111,7 @@ Pero dime tu que opinas. Si no coincide con la mía, lo conversamos.`,
       emoji: "✨",
       mensaje: `La ciudad ya está decorada y sería un desperdicio no verla con alguien que ama la Navidad tanto como tú.
 
-Así que te invito a caminar por el centro: luces, la Plaza de Armas iluminada y probablemente demasiadas fotos.`,
+Así que te invito a caminar por el centro a ver las luces y la Plaza de Armas iluminada, y a tomarnos probablemente demasiadas fotos.`,
       vale: "Vale por un paseo navideño por el centro de Arequipa",
     },
     10: {
@@ -132,16 +135,16 @@ Gracias por ser como eres. En serio.`,
       titulo: "Para que no dibujes en tu mano",
       emoji: "✏️",
       regalo: "Este trae regalo",
-      mensaje: `Sé que cuando te estresas terminas dibujando en tu mano, así que te conseguí un lugar mejor: una libretita y unos plumones solo para eso.
+      mensaje: `Sé que cuando te estresas terminas dibujando en tu mano, así que te conseguí un lugar mejor, una libretita y unos plumones solo para eso.
 
-Úsala para lo que quieras: garabatos, descargar el estrés, dibujar a Akira…
+Úsala para lo que quieras, para garabatos, descargar el estrés, dibujar a Akira…
 
-Una condición: el primer dibujo me lo enseñas.`,
+Solo hay una condición, el primer dibujo me lo enseñas.`,
     },
     13: {
       titulo: "Feria navideña",
       emoji: "🎠",
-      mensaje: `Plan oficial de Navidad: ir a la feria navideña.
+      mensaje: `El plan oficial de Navidad es ir a la feria navideña.
 
 Ver puestitos, comer algo rico, comprar algo que no necesitamos y volver con espíritu navideño al chin.`,
       vale: "Vale por una tarde en la feria navideña",
@@ -149,7 +152,7 @@ Ver puestitos, comer algo rico, comprar algo que no necesitamos y volver con esp
     14: {
       titulo: "Vive a tu manera",
       emoji: "💼",
-      mensaje: `Sé que estás pensando en cambiar de trabajo, y esas decisiones siempre dan un poquito de vértigo: lo conocido contra lo que podría ser mejor.
+      mensaje: `Sé que estás pensando en cambiar de trabajo, y esas decisiones siempre dan un poquito de vértigo, entre lo conocido y lo que podría ser mejor.
 
 Como en Go!, creo que la respuesta está en vivirlo a tu manera. Mereces un lugar donde valoren todo lo que das, donde aprendas y donde no termines el día agotada.
 
@@ -181,21 +184,21 @@ Así, cada vez que dejes una lectura a medias, te vas a acordar de este árbol (
       emoji: "🍗",
       mensaje: `Hay días que solo se arreglan con KFC. Este vale es para uno de esos.
 
-Lo puedes usar cuando quieras: después de un partido, después de un dia de trabajo o porque sí.`,
+Lo puedes usar cuando quieras, después de un partido, después de un día de trabajo o porque sí.`,
       vale: "Vale por un KFC sin culpa, cuando tú digas",
     },
     18: {
       titulo: "Shopping sin comprar",
       emoji: "🛍️",
-      mensaje: `Plan completamente necesario: ir al mall, dar mil vueltas, probarnos cosas, opinar de todo… y salir con nada (o con un helado).
+      mensaje: `Este plan es completamente necesario. Ir al mall, dar mil vueltas, probarnos cosas, opinar de todo… y salir con nada (o con un helado).
 
 Lo importante es la compañía.`,
       vale: "Vale por una tarde de shopping (comprar es opcional)",
     },
     19: {
-      titulo: "Octavo ciclo: cerrado",
+      titulo: "Octavo ciclo cerrado",
       emoji: "📜",
-      mensaje: `Un ciclo más terminado. Y no cualquiera: octavo, con Tributario, Laboral, trabajo y vóley, todo a la vez.
+      mensaje: `Un ciclo más terminado. Y no cualquiera, el octavo, con finales, trabajo y vóley, todo a la vez.
 
 A veces no te das cuenta de todo lo que haces, pero desde fuera se nota muchísimo. Quiero que sepas que estoy muy orgulloso de ti.
 
@@ -207,7 +210,7 @@ Ya falta menos para ser la abogada que vas a ser. Y cuando llegue ese día, tamb
       titulo: "Maratón a distancia",
       emoji: "🍿",
       regalo: "Este trae regalo",
-      mensaje: `Una canchita de microondas para el plan de hoy: maratón de anime a distancia.
+      mensaje: `Una canchita de microondas para el plan de hoy, una maratón de anime a distancia.
 
 Ponemos el mismo capítulo de Haikyuu a la misma hora, nos escribimos durante todo el episodio y comentamos como si estuviéramos en el mismo sillón. Tú escoges desde qué capítulo.`,
     },
@@ -227,7 +230,7 @@ Elige el día. Yo me encargo del resto.`,
     22: {
       titulo: "Cosas que me gustan de ti",
       emoji: "💙",
-      mensaje: `Una lista corta (la versión larga no entraba en la postal):
+      mensaje: `Una lista corta (la versión larga no entraba en la postal).
 
 — Cómo te emocionas cuando hablas de algo que te gusta.
 — Que te lo tomas todo en serio en la cancha, pero te ríes de todo fuera de ella.
@@ -240,7 +243,7 @@ Elige el día. Yo me encargo del resto.`,
       titulo: "Una cajita para Nochebuena",
       emoji: "🎁",
       regalo: "Este trae regalo",
-      mensaje: `Una cajita con un poco de todo lo que te gusta: chocolate de La Ibérica, Oreo, gomitas y una carta escrita a mano.
+      mensaje: `Una cajita con un poco de todo lo que te gusta. Chocolate de La Ibérica, Oreo, gomitas y una carta escrita a mano.
 
 La carta léela a solas 🤫
 
