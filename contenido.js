@@ -71,7 +71,7 @@ Y cuando termine todo, toca partido para relajar y soltar el estrés. Ya fui a d
       titulo: "Semana de finales superada",
       emoji: "🐶",
       regalo: "Para Akira",
-      mensaje: `¡Terminaste la semana de finales! (o estás a nada de hacerlo).
+      mensaje: `¡Terminaste la semana de finales!.
 
 Y como seguro Akira te acompaño en todas esas horas de estudio, hoy el premio es para ella. Le mandé unos snacks para perritos. Dale uno de mi parte y diles que es de su fan número uno (y si Lucas o Diane se acercan con cara de pena, también puede probar uno).
 
@@ -82,9 +82,11 @@ A ti te toca descansar, dormir todo lo que no dormiste y no abrir un libro de de
     6: {
       titulo: "Función para dos",
       emoji: "🎬",
-      mensaje: `El primer plan para vernos es ir al cine.
+      mensaje: `El primer plan para vernos es ir al cine, tú y yo.
 
-Tú eliges la película, que yo todavía no termino de descubrir cuál es tu tipo de peli. Así que considera esto también una investigación 🕵️`,
+Tú eliges la película. Todavía no descubro cuál es tu tipo de peli, pero tengo toda la intención de averiguarlo. Yo me encargo de conseguir el mejor asiento, que obviamente es el que está a tu lado.
+
+Prometo no hablar durante la función (bueno, casi nada) y compartir la canchita sin pelear 🍿`,
       vale: "Vale por una película en el cine. Tú eliges la peli, yo pongo la comida",
     },
     7: {
