@@ -1,5 +1,21 @@
 (async () => {
-  const { nombre, anio, subtitulo, firma, dias } = CALENDARIO;
+  const { nombre, anio, subtitulo, firma, dias: diasCodificados } = CALENDARIO;
+
+  // Cada día viene codificado (ver cifrar-contenido.js) y solo se decodifica cuando ya se desbloqueó.
+  const cache = {};
+  function decodificar(dia) {
+    const valor = diasCodificados[dia];
+    if (!valor || typeof valor === "object") return valor || null;
+    const k = new TextEncoder().encode(`arbol-${anio}-${dia}-❄`);
+    const datos = Uint8Array.from(atob(valor), (c) => c.charCodeAt(0)).reverse();
+    for (let i = 0; i < datos.length; i++) datos[i] ^= k[i % k.length] ^ ((i * 31) & 0xff);
+    return JSON.parse(new TextDecoder().decode(datos));
+  }
+  const leerDia = (dia) => {
+    if (!desbloqueada(dia)) return null;
+    if (!(dia in cache)) cache[dia] = decodificar(dia);
+    return cache[dia];
+  };
   const CLAVE = `adviento-${anio}-abiertas`;
   const CLAVE_FECHA = `adviento-${anio}-ultima-fecha`;
   const params = new URLSearchParams(location.search);
@@ -131,7 +147,7 @@
 
   function pintar(dia) {
     const el = elementos[dia];
-    const d = dias[dia] || {};
+    const d = leerDia(dia) || {};
     el.classList.remove("bloqueada", "disponible", "abierta", "hoy");
     const num = el.querySelector(".num");
     if (!desbloqueada(dia)) {
@@ -213,7 +229,7 @@
   let ultimoFoco = null;
 
   function abrirPostal(dia) {
-    const d = dias[dia] || { titulo: `Día ${dia}`, emoji: "🎁", mensaje: "" };
+    const d = leerDia(dia) || { titulo: `Día ${dia}`, emoji: "🎁", mensaje: "" };
     document.getElementById("postal-dia").textContent = `Día ${dia}`;
     document.getElementById("postal-fecha").textContent = fmt.format(fechaDe(dia));
     document.getElementById("postal-regalo").textContent = d.regalo ? `🎁 ${d.regalo}` : "";
