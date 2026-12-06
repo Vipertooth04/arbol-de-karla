@@ -1,20 +1,40 @@
-(() => {
+(async () => {
   const { nombre, anio, subtitulo, firma, dias } = CALENDARIO;
   const CLAVE = `adviento-${anio}-abiertas`;
+  const CLAVE_FECHA = `adviento-${anio}-ultima-fecha`;
   const params = new URLSearchParams(location.search);
-  // ?vista=todo  → desbloquea todo (para revisar el contenido)
-  // ?fecha=2026-12-10 → simula un día concreto
-  const VISTA_PREVIA = params.get("vista") === "todo";
 
-  const hoy = (() => {
-    const f = params.get("fecha");
+  // Los atajos de prueba solo funcionan en tu computadora (localhost), nunca en la página publicada:
+  //   ?vista=todo        → desbloquea todo
+  //   ?fecha=2026-12-10  → simula un día concreto
+  const ES_LOCAL = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const VISTA_PREVIA = ES_LOCAL && params.get("vista") === "todo";
+
+  // La fecha sale del reloj del servidor (no del celular), en hora de Perú (UTC−5, sin horario de verano).
+  // Así, cambiar la hora o la zona horaria del dispositivo no desbloquea nada.
+  async function obtenerHoy() {
+    const f = ES_LOCAL && params.get("fecha");
     if (f) {
       const [a, m, d] = f.split("-").map(Number);
       return new Date(a, m - 1, d);
     }
-    const n = new Date();
-    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
-  })();
+    let ms = NaN;
+    try {
+      const r = await fetch(`${location.pathname}?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      ms = Date.parse(r.headers.get("date"));
+    } catch (_) { /* sin conexión */ }
+    const guardada = Number(localStorage.getItem(CLAVE_FECHA)) || 0;
+    if (Number.isNaN(ms)) {
+      // Sin la hora del servidor se usa la última que se conoció (nunca la del celular).
+      ms = guardada || Date.UTC(anio, 10, 30);
+    } else if (ms > guardada) {
+      localStorage.setItem(CLAVE_FECHA, String(ms));
+    }
+    const peru = new Date(ms - 5 * 3600000);
+    return new Date(peru.getUTCFullYear(), peru.getUTCMonth(), peru.getUTCDate());
+  }
+
+  const hoy = await obtenerHoy();
   const DIA_MS = 86400000;
   const fechaDe = (dia) => new Date(anio, 11, dia);
   const desbloqueada = (dia) => VISTA_PREVIA || hoy >= fechaDe(dia);
@@ -22,6 +42,11 @@
 
   const abiertas = new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]"));
   const guardar = () => localStorage.setItem(CLAVE, JSON.stringify([...abiertas]));
+  // Si alguna esfera se abrió antes de tiempo (p. ej. cambiando la hora), vuelve a cerrarse.
+  if (!VISTA_PREVIA) {
+    for (const d of [...abiertas]) if (!desbloqueada(d)) abiertas.delete(d);
+    guardar();
+  }
 
   // ---------- Cabecera ----------
   document.getElementById("etiqueta").textContent = `❄ Adviento ${anio} ❄`;
@@ -229,7 +254,7 @@
       enlace.textContent = d.enlace.texto || "Abrir enlace";
     }
 
-    const lista = [...abiertas].sort((a, b) => a - b);
+    const lista = [...abiertas].filter(desbloqueada).sort((a, b) => a - b);
     const i = lista.indexOf(dia);
     const ant = document.getElementById("anterior");
     const sig = document.getElementById("siguiente");
