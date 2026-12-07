@@ -3,8 +3,7 @@
 
   // Cada día viene codificado (ver cifrar-contenido.js) y solo se decodifica cuando ya se desbloqueó.
   const cache = {};
-  function decodificar(dia) {
-    const valor = diasCodificados[dia];
+  function decodificar(dia, valor = diasCodificados[dia]) {
     if (!valor || typeof valor === "object") return valor || null;
     const k = new TextEncoder().encode(`arbol-${anio}-${dia}-❄`);
     const datos = Uint8Array.from(atob(valor), (c) => c.charCodeAt(0)).reverse();
@@ -270,6 +269,8 @@
       enlace.textContent = d.enlace.texto || "Abrir enlace";
     }
 
+    mostrarPreguntas(dia, d);
+
     const lista = [...abiertas].filter(desbloqueada).sort((a, b) => a - b);
     const i = lista.indexOf(dia);
     const ant = document.getElementById("anterior");
@@ -287,6 +288,67 @@
     modal.querySelector(".postal").scrollTop = 0;
     modal.querySelector(".cerrar").focus();
   }
+
+  // ---------- Cartas especiales con preguntas ----------
+  const formPreguntas = document.getElementById("postal-preguntas");
+  const listaPreguntas = document.getElementById("postal-lista-preguntas");
+  const numeroWhatsapp = (() => {
+    try {
+      const n = String(decodificar(0, CALENDARIO.whatsapp) || "").replace(/\D/g, "");
+      return n.length >= 9 ? n : null;
+    } catch (_) { return null; }
+  })();
+  const claveRespuestas = (dia) => `adviento-${anio}-respuestas-${dia}`;
+  let diaPreguntas = null;
+
+  function mostrarPreguntas(dia, d) {
+    const esEspecial = d.tipo === "preguntas" && Array.isArray(d.preguntas);
+    modal.querySelector(".postal").classList.toggle("especial", esEspecial);
+    formPreguntas.hidden = !esEspecial;
+    listaPreguntas.innerHTML = "";
+    diaPreguntas = esEspecial ? dia : null;
+    if (!esEspecial) return;
+
+    const guardadas = JSON.parse(localStorage.getItem(claveRespuestas(dia)) || "[]");
+    d.preguntas.forEach((texto, i) => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      label.textContent = texto;
+      label.htmlFor = `respuesta-${dia}-${i}`;
+      const area = document.createElement("textarea");
+      area.id = label.htmlFor;
+      area.rows = 2;
+      area.placeholder = "Tu respuesta…";
+      area.value = guardadas[i] || "";
+      area.addEventListener("input", () => {
+        const todas = [...listaPreguntas.querySelectorAll("textarea")].map((t) => t.value);
+        localStorage.setItem(claveRespuestas(dia), JSON.stringify(todas));
+      });
+      li.append(label, area);
+      listaPreguntas.appendChild(li);
+    });
+    document.getElementById("postal-enviar").hidden = !numeroWhatsapp;
+    document.getElementById("postal-preguntas-pie").textContent = numeroWhatsapp
+      ? "Tus respuestas se guardan aquí mientras escribes."
+      : "Cuando termines, mándame tus respuestas por chat 💬";
+  }
+
+  formPreguntas.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!numeroWhatsapp || diaPreguntas === null) return;
+    const d = leerDia(diaPreguntas);
+    const respuestas = [...listaPreguntas.querySelectorAll("textarea")].map((t) => t.value.trim());
+    if (respuestas.every((r) => !r)) {
+      mostrarAviso("Primero responde alguna pregunta 😌");
+      return;
+    }
+    const texto = [
+      `💌 Respuestas de la carta especial del día ${diaPreguntas}`,
+      "",
+      ...d.preguntas.flatMap((p, i) => [`${i + 1}. ${p}`, `➜ ${respuestas[i] || "(sin respuesta)"}`, ""]),
+    ].join("\n");
+    window.open(`https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  });
 
   function cerrarPostal() {
     modal.hidden = true;
