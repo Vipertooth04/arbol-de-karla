@@ -208,7 +208,7 @@
       mostrarAviso(`${frase} · ${faltan === 1 ? "se abre mañana" : `faltan ${faltan} días`}`);
       return;
     }
-    if (abiertas.has(dia)) return abrirPostal(dia);
+    if (abiertas.has(dia)) return abrirConFinal(dia);
     el.classList.add("abriendo");
     setTimeout(() => {
       el.classList.remove("abriendo");
@@ -218,7 +218,8 @@
       actualizarProgreso();
       const r = el.getBoundingClientRect();
       destello(r.left + r.width / 2, r.top + r.height / 2);
-      abrirPostal(dia);
+      actualizarMisVales();
+      abrirConFinal(dia);
     }, 450);
   }
 
@@ -227,7 +228,7 @@
   const fmt = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" });
   let ultimoFoco = null;
 
-  function abrirPostal(dia) {
+  function abrirPostal(dia, desdeResumen = false) {
     const d = leerDia(dia) || { titulo: `Día ${dia}`, emoji: "🎁", mensaje: "" };
     document.getElementById("postal-dia").textContent = `Día ${dia}`;
     document.getElementById("postal-fecha").textContent = fmt.format(fechaDe(dia));
@@ -270,6 +271,8 @@
     }
 
     mostrarPreguntas(dia, d);
+    mostrarResumen(d);
+    document.getElementById("volver").hidden = !desdeResumen;
 
     const lista = [...abiertas].filter(desbloqueada).sort((a, b) => a - b);
     const i = lista.indexOf(dia);
@@ -288,6 +291,102 @@
     modal.querySelector(".postal").scrollTop = 0;
     modal.querySelector(".cerrar").focus();
   }
+
+  // ---------- Final (la estrella): animación y resumen de vales y cartas ----------
+  const resumen = document.getElementById("resumen");
+  const misVales = document.getElementById("mis-vales");
+  const DIAS = Array.from({ length: 24 }, (_, i) => i + 1);
+  const diaFinal = 24;
+
+  function filaResumen(dia, texto) {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    const emoji = document.createElement("span");
+    emoji.className = "resumen-emoji";
+    emoji.textContent = leerDia(dia).emoji || "✨";
+    const t = document.createElement("span");
+    t.className = "resumen-texto";
+    t.textContent = texto;
+    const n = document.createElement("span");
+    n.className = "resumen-dia";
+    n.textContent = `Día ${dia}`;
+    b.append(emoji, t, n);
+    b.onclick = () => {
+      if (!abiertas.has(dia)) {
+        abiertas.add(dia);
+        guardar();
+        pintar(dia);
+        actualizarProgreso();
+      }
+      abrirPostal(dia, true);
+    };
+    li.appendChild(b);
+    return li;
+  }
+
+  function mostrarResumen(d) {
+    const esFinal = d.tipo === "final";
+    resumen.hidden = !esFinal;
+    modal.querySelector(".postal").classList.toggle("es-final", esFinal);
+    if (!esFinal) return;
+    const conVale = DIAS.filter((n) => leerDia(n)?.vale);
+    document.getElementById("resumen-vales").replaceChildren(...conVale.map((n) => filaResumen(n, leerDia(n).vale)));
+    const cartas = (d.cartas || []).filter((n) => leerDia(n));
+    document.getElementById("resumen-cartas").replaceChildren(...cartas.map((n) => filaResumen(n, leerDia(n).titulo)));
+  }
+
+  function actualizarMisVales() {
+    misVales.hidden = !(abiertas.has(diaFinal) && leerDia(diaFinal)?.tipo === "final");
+  }
+  actualizarMisVales();
+
+  function irAlResumen() {
+    abrirPostal(diaFinal);
+    resumen.scrollIntoView({ block: "start" });
+  }
+  misVales.addEventListener("click", irAlResumen);
+  document.getElementById("volver").addEventListener("click", irAlResumen);
+
+  const final = document.getElementById("final");
+  let saltarFinal = null;
+
+  function abrirConFinal(dia) {
+    const d = leerDia(dia);
+    const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (d?.tipo !== "final" || !d.intro?.length || sinMovimiento) return abrirPostal(dia);
+    if (saltarFinal) return;
+    const texto = document.getElementById("final-texto");
+    const tiempos = [];
+    // Las frases largas se quedan más tiempo en pantalla.
+    const duracion = (frase) => Math.max(2300, 1300 + frase.length * 42);
+    let momento = 1200;
+    const terminar = () => {
+      if (!saltarFinal) return;
+      tiempos.forEach(clearTimeout);
+      saltarFinal = null;
+      final.hidden = true;
+      abrirPostal(dia);
+      destello(innerWidth / 2, innerHeight * 0.3);
+    };
+    saltarFinal = terminar;
+    texto.textContent = "";
+    final.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("final-saltar").focus();
+    d.intro.forEach((frase, i) => {
+      tiempos.push(setTimeout(() => {
+        texto.textContent = frase;
+        texto.style.animationDuration = `${duracion(frase)}ms`;
+        texto.classList.remove("aparece");
+        void texto.offsetWidth;
+        texto.classList.add("aparece");
+        destello(innerWidth * (0.2 + 0.6 * ((i * 0.37) % 1)), innerHeight * 0.25);
+      }, momento));
+      momento += duracion(frase);
+    });
+    tiempos.push(setTimeout(terminar, momento + 300));
+  }
+  final.addEventListener("click", () => saltarFinal?.());
 
   // ---------- Cartas especiales con preguntas ----------
   const formPreguntas = document.getElementById("postal-preguntas");
@@ -357,6 +456,7 @@
   }
   modal.addEventListener("click", (e) => { if (e.target.closest("[data-cerrar]")) cerrarPostal(); });
   document.addEventListener("keydown", (e) => {
+    if (saltarFinal && e.key === "Escape") return saltarFinal();
     if (modal.hidden) return;
     if (e.key === "Escape") cerrarPostal();
     if (e.key === "ArrowLeft") document.getElementById("anterior").click();

@@ -615,3 +615,93 @@ footer #firma { font-family: var(--serif); font-style: italic; font-size: 19px; 
 .preguntas .enviar[hidden] { display: none; }
 .preguntas .enviar:hover { background: #e3efff; }
 .preguntas-pie { text-align: center; font-size: 12px; color: #b9d2ff; margin: 10px 0 0; }
+
+/* ---------- Final: la estrella ---------- */
+.final {
+  position: fixed;
+  inset: 0;
+  z-index: 62;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 34px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+.final[hidden] { display: none; }
+.final-estrella {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(160deg, #fff, #cfe6ff 55%, #8cc8ff);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: final-sube 1.4s cubic-bezier(.2,.9,.3,1.2) both, final-late 2.1s 1.4s ease-in-out infinite;
+}
+.final-texto {
+  min-height: 5em;
+  margin: 0;
+  max-width: 20ch;
+  font: 700 clamp(26px, 6.6vw, 44px)/1.25 var(--serif);
+  text-wrap: balance;
+  color: #fff;
+  text-shadow: 0 0 26px rgba(140,200,255,.8);
+}
+.final-texto.aparece { animation: final-frase 2.1s ease both; }
+.final-saltar {
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 99px;
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--hielo);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+@keyframes final-entra { from { opacity: 0; } }
+@keyframes final-sube { from { transform: translateY(60vh) rotate(-200deg) scale(.2); opacity: 0; } }
+@keyframes final-late { 50% { transform: scale(1.1) rotate(4deg); filter: brightness(1.12); } }
+@keyframes final-frase { 0% { opacity: 0; transform: translateY(16px); } 22%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+.resumen { margin: 22px 0 6px; padding-top: 18px; border-top: 2px dashed #a9cdf5; text-align: left; scroll-margin-top: 12px; }
+.resumen[hidden], .volver[hidden], .mis-vales[hidden] { display: none; }
+.resumen h3 { margin: 6px 0 10px; font: 700 20px var(--serif); color: var(--azul-hondo); text-align: center; }
+.resumen ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.resumen li button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #c5ddf8;
+  border-radius: 12px;
+  background: #eef6ff;
+  color: var(--tinta);
+  font: 600 14px/1.4 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.resumen li button:hover { background: #dcecff; }
+.resumen-emoji { font-size: 20px; }
+.resumen-dia { font-size: 12px; color: #4d6a96; white-space: nowrap; }
+.volver, .mis-vales {
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 20px;
+  background: var(--azul-medio);
+  color: #fff;
+  font: 700 15px var(--sans);
+  cursor: pointer;
+}
+.volver { margin: 14px 0 4px; }
+.mis-vales { display: block; margin: 22px auto 0; }
+.resumen li button:focus-visible, .volver:focus-visible, .mis-vales:focus-visible, .final-saltar:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+/* Cielo opaco (60), nieve y destellos (61) y encima la estrella con el texto (62) */
+body:has(.final:not([hidden]))::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 50% 38%, #1f55b0, #0a1a40 48%, #060e22 80%);
+  animation: final-entra .8s ease both;
+}
+body:has(.final:not([hidden])) #nieve { z-index: 61; }

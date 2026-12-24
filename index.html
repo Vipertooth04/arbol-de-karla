@@ -48,6 +48,8 @@
       <div class="suelo"></div>
     </section>
 
+    <button class="mis-vales" id="mis-vales" hidden>🎟️ Mis vales y cartas</button>
+
     <p class="pista" id="pista">Busca la esfera de hoy en el árbol y tócala.</p>
 
     <footer>
@@ -82,12 +84,25 @@
           <button type="submit" class="enviar" id="postal-enviar">Enviar mis respuestas por WhatsApp 💬</button>
           <p class="preguntas-pie" id="postal-preguntas-pie">Tus respuestas se guardan aquí mientras escribes.</p>
         </form>
+        <section class="resumen" id="resumen" hidden>
+          <h3>🎟️ Todos tus vales</h3>
+          <ul id="resumen-vales"></ul>
+          <h3>💌 Tus cartas</h3>
+          <ul id="resumen-cartas"></ul>
+        </section>
+        <button class="volver" id="volver" hidden>⭐ Volver a la estrella</button>
         <nav class="postal-nav">
           <button id="anterior">← Anterior</button>
           <button id="siguiente">Siguiente →</button>
         </nav>
       </div>
     </article>
+  </div>
+
+  <div class="final" id="final" hidden>
+    <div class="final-estrella" aria-hidden="true"></div>
+    <p class="final-texto" id="final-texto" aria-live="polite"></p>
+    <button class="final-saltar" id="final-saltar">Saltar</button>
   </div>
 
   <script src="contenido.cifrado.js"></script>
